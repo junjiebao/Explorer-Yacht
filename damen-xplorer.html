@@ -51,6 +51,7 @@
 
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="damen-xplorer.css">
+  <link rel="stylesheet" href="taste.css">
 </head>
 <body class="damen-body">
     <!-- 顶部小导航 -->
@@ -112,7 +113,7 @@
         <div class="damen-section-header damen-animate">
             <p class="damen-section-tag">Series Overview</p>
             <h2 class="damen-section-title">三款旗舰，定义不同疆域</h2>
-            <p class="damen-section-desc">DAMEN Xplorer 系列覆盖 60 米至 105 米，每一款都承载着 DAMEN 百年造船工艺与极地探险基因，为不同规模的探险旅程量身打造。</p>
+            <p class="damen-section-desc">DAMEN Xplorer 系列覆盖 60 米至 105 米，每一款都承载着 DAMEN 百年造船工艺与极地探险基因，为不同规模的探险旅程量身定制。</p>
         </div>
         <div class="damen-overview-grid">
             <!-- Xplorer 60 -->
@@ -392,7 +393,7 @@
         <div class="damen-section-header damen-animate">
             <p class="damen-section-tag">Interior Customization</p>
             <h2 class="damen-section-title">内饰定制设计</h2>
-            <p class="damen-section-desc">携手全球顶尖游艇设计工作室，从风格、材质到布局，100% 个性化打造您的海上家园。</p>
+            <p class="damen-section-desc">携手全球顶尖游艇设计工作室，从风格、材质到布局，全程个性化定制您的海上家园。</p>
         </div>
         <div class="damen-interior-grid">
             <div class="damen-interior-card damen-animate damen-animate-delay-1">
@@ -400,7 +401,7 @@
                 <div class="damen-interior-body">
                     <h4>H2 Yacht Design</h4>
                     <span class="studio">伦敦 · 英国</span>
-                    <p>以经典的英伦奢华与现代简约风格的融合著称，擅长使用高档木材、大理石与定制家具打造永不过时的海上空间。</p>
+                    <p>以经典的英伦奢华与现代简约风格的融合著称，擅长使用高档木材、大理石与定制家具营造永不过时的海上空间。</p>
                 </div>
             </div>
             <div class="damen-interior-card damen-animate damen-animate-delay-2">
@@ -408,7 +409,7 @@
                 <div class="damen-interior-body">
                     <h4>Harrison Eidsgaard</h4>
                     <span class="studio">伦敦 · 英国</span>
-                    <p>伦敦顶尖游艇设计事务所，擅长将现代奢华与航海功能性完美融合，为 DAMEN Xplorer 系列打造经典而精致的室内空间。</p>
+                    <p>伦敦顶尖游艇设计事务所，擅长将现代奢华与航海功能性完美融合，为 DAMEN Xplorer 系列营造经典而精致的室内空间。</p>
                 </div>
             </div>
             <div class="damen-interior-card damen-animate damen-animate-delay-3">
@@ -416,12 +417,12 @@
                 <div class="damen-interior-body">
                     <h4>Winch Design</h4>
                     <span class="studio">伦敦 · 英国</span>
-                    <p>顶级游艇与航空内饰设计先锋，以大胆的色彩、独特的材质组合和丰富的艺术元素，打造充满个性和故事性的海上空间。</p>
+                    <p>顶级游艇与航空内饰设计先锋，以大胆的色彩、独特的材质组合和丰富的艺术元素，营造充满个性和故事性的海上空间。</p>
                 </div>
             </div>
         </div>
         <div style="text-align:center;margin-top:40px;color:var(--damen-text);font-size:0.95rem;">
-            <p>全船内饰可 100% 个性化定制 — 从实木选材到智能家居系统，从艺术品陈设到影音娱乐，每一处细节皆可量身打造。</p>
+            <p>全船内饰可全程个性化定制 — 从实木选材到智能家居系统，从艺术品陈设到影音娱乐，每一处细节皆可量身定制。</p>
         </div>
     </section>
 
@@ -520,7 +521,7 @@
     <!-- Toast 提示 -->
     <div class="damen-toast" id="damen-toast">
         <span class="toast-icon">✓</span>
-        <span id="damen-toast-msg">提交成功！我们的探险游艇专家将在 24 小时内与您联系。</span>
+        <span id="damen-toast-msg">提交成功。我们的探险游艇专家将在 24 小时内与您联系。</span>
     </div>
 
     <!-- Lightbox -->
@@ -709,7 +710,7 @@
 
         try {
             await submitToApi(data);
-            showDamenToast('✓ 提交成功！我们的探险游艇专家将在 24 小时内与您联系。');
+            showDamenToast('✓ 提交成功。我们的探险游艇专家将在 24 小时内与您联系。');
             form.reset();
         } catch (e) {
             // API 不可用 → mailto 兜底

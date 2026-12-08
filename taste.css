@@ -145,3 +145,38 @@
     transition: none !important;
   }
 }
+
+/* 九、缩放装饰层与图片容器：把 1-8% 的放大裁回框内，消除 scrollWidth 溢出（视觉无变化） */
+.fallback-bg { transform: none !important; }
+.damen-card-image,
+.damen-gallery-main,
+.damen-gallery-thumb,
+.case-image,
+.series-hero,
+.portfolio-item,
+.polar-hero {
+  overflow: hidden !important;
+}
+
+/* 十、英雄区装饰层的缩放动画会撑出 scrollWidth（damen 横 37px）；改为静态底图，视觉几乎无差 */
+.damen-hero-bg { transform: none !important; animation: none !important; }
+/* 十一、图片容器行高归零，消除行内基线带来的 6-7px 纵向溢出 */
+.case-image,
+.damen-card-image,
+.damen-gallery-main,
+.damen-gallery-thumb,
+.series-hero,
+.damen-scenario-card { line-height: 0 !important; }
+/* 头像与徽标类：内容居中，避免字符行高撑破圆/方框 */
+.author-avatar { display: grid !important; place-items: center !important; line-height: 1 !important; }
+
+/* 十二、移动端：缩略图条换行，避免固定宽度撑破（damen 390/360 实测 8-38px） */
+@media (max-width: 640px) {
+  .damen-gallery-thumbs { flex-wrap: wrap !important; }
+}
+/* 十三、正文长串折行：阅读页的英文长词与链接在窄屏会超出 4px */
+.chapter,
+.chapter p,
+.chapter li,
+.chapter a,
+.chapter h2 { overflow-wrap: anywhere !important; }
