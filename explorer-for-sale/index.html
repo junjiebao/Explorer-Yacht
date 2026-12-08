@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://www.tanxianyouting.com/explorer-for-sale/">
 <link rel="stylesheet" href="../styles.css">
 <style>
-.xfs{padding:56px 0 16px;color:#f0ede8}
+.xfs{--xfs-ease:cubic-bezier(.4,0,.2,1);padding:56px 0 16px;color:#f0ede8}
 .xfs *{box-sizing:border-box}
 .xfs .xfs-inner{max-width:1180px;margin:0 auto;padding:0 18px}
 .xfs h1{font-size:clamp(22px,4vw,34px);margin:6px 0 8px;line-height:1.25;color:#f0ede8}
@@ -21,17 +21,40 @@
 .xfs .xfs-lead{color:#a8b4c0;font-size:15px;max-width:780px;margin:0 0 16px}
 .xfs .xfs-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 22px}
 .xfs .xfs-chip{font-size:13px;color:#a8b4c0;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px 12px}
+.xfs .xfs-chiplabel{font-size:12px;letter-spacing:.114em;text-transform:uppercase;color:#8fa4b7;
+ margin-right:2px}
 .xfs .xfs-btn{display:inline-block;background:#c9a96e;color:#0b1220;font-weight:600;font-size:14px;
  border-radius:8px;padding:10px 18px;text-decoration:none}
 .xfs .xfs-btn:hover{background:#e8c98a;text-decoration:none}
 .xfs .xfs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
-.xfs .xfs-card{background:rgba(13,22,38,.92);border:1px solid rgba(255,255,255,.10);border-radius:14px;
- overflow:hidden;display:flex;flex-direction:column}
+.xfs .xfs-card{background:rgba(13,22,38,.92);border:1px solid rgba(255,255,255,.14);border-radius:2px;
+ overflow:hidden;display:flex;flex-direction:column;box-shadow:none}
+.xfs .xfs-figure{position:relative;overflow:hidden;clip-path:inset(-1px);transition:clip-path .15s var(--xfs-ease)}
 .xfs .xfs-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-.xfs .xfs-body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.xfs .xfs-body h2{font-size:17px;margin:0;line-height:1.35;color:#f0ede8}
-.xfs .xfs-meta{color:#a8b4c0;font-size:13px}
-.xfs .xfs-price{color:#e8c98a;font-size:17px;font-weight:600;margin-top:2px}
+.xfs .xfs-body{padding:10px 14px 0;display:flex;flex-direction:column;flex:1}
+.xfs .xfs-text{transform:translateY(0);transition:transform .15s var(--xfs-ease)}
+.xfs .xfs-card:hover .xfs-figure{clip-path:inset(-1px -1px 1.5rem)}
+.xfs .xfs-card:hover .xfs-text{transform:translateY(-1.5rem)}
+.xfs .xfs-name{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:.06em;margin:4px 0 0;
+ color:#f0ede8;text-align:center;text-transform:uppercase}
+.xfs .xfs-stats{display:flex;justify-content:center;list-style:none;margin:12px 0 14px;padding:0;color:#a8b4c0}
+.xfs .xfs-stats li{flex:1 1 0;min-width:0;padding:0 8px;text-align:center;
+ border-left:1px solid rgba(255,255,255,.14)}
+.xfs .xfs-stats li:first-child{border-left:0;padding-left:0}
+.xfs .xfs-stats li:last-child{padding-right:0}
+.xfs .xfs-stats b{display:block;font-size:14px;line-height:1.25;font-weight:500;color:#dfe6ee;
+ white-space:nowrap}
+.xfs .xfs-builder{font-size:14px;line-height:1.25;letter-spacing:.04em;color:#a8b4c0;
+ text-align:center;margin:3px 0 0;word-break:break-word}
+.xfs .xfs-stats span{display:block;font-size:12px;line-height:1.33;letter-spacing:.114em;
+ text-transform:uppercase;color:#8fa4b7}
+.xfs .xfs-price{display:flex;align-items:center;justify-content:center;height:46px;margin:0 -14px;
+ background:rgba(255,255,255,.06);color:#e8c98a;font-size:15px;line-height:1.43;font-weight:500;
+ letter-spacing:.1em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){
+ .xfs .xfs-figure,.xfs .xfs-text{transition:none}
+ .xfs .xfs-card:hover .xfs-figure{clip-path:inset(-1px)}
+ .xfs .xfs-card:hover .xfs-text{transform:none}}
 .xfs .xfs-note{color:#8fa4b7;font-size:13px;max-width:1000px;margin:2px 0 26px}
 .xfs .xfs-formbox{margin:34px 0 0;background:rgba(13,22,38,.92);border:1px solid rgba(255,255,255,.10);
  border-radius:16px;padding:22px}
@@ -94,175 +117,281 @@
     <h1>探险游艇在售清单</h1>
     <p class="xfs-lead">长航与极地支持向的探险艇，长度 24 米以上。信息按日更新，具体参数与在售状态以团队答复为准。</p>
     <div class="xfs-toolbar">
+      <span class="xfs-chiplabel">当前</span>
       <span class="xfs-chip">在售 21 条</span>
     </div>
     <p class="xfs-note">信息与图片来自公开挂牌渠道，版权归原代理方，如原代理要求下架立即删除。</p>
     <div class="xfs-grid">
       <article class="xfs-card">
-        <img src="images/icon-yachts_project-master_70.jpg" alt="PROJECT MASTER — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/icon-yachts_project-master_70.jpg" alt="PROJECT MASTER — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>PROJECT MASTER</h2>
-          <div class="xfs-meta">Icon Yachts · 2027 · 70 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">PROJECT MASTER</h2>
+            <p class="xfs-builder">Icon Yachts</p>
+            <ul class="xfs-stats"><li><b>70 m</b><span>全长</span></li><li><b>2027</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">€99,500,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/vsy_hot-lab-67m-explorer-by-vsy_67.jpg" alt="HOT LAB 67M EXPLORER BY VSY — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/vsy_hot-lab-67m-explorer-by-vsy_67.jpg" alt="HOT LAB 67M EXPLORER BY VSY — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>HOT LAB 67M EXPLORER BY VSY</h2>
-          <div class="xfs-meta">VSY · 2024 · 66.57 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">HOT LAB 67M EXPLORER BY VSY</h2>
+            <p class="xfs-builder">VSY</p>
+            <ul class="xfs-stats"><li><b>66.57 m</b><span>全长</span></li><li><b>2024</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">询价 / Price on request</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/damen-yachting_ys-5305_53.jpg" alt="Damen Yachting YS 5305 — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/damen-yachting_ys-5305_53.jpg" alt="Damen Yachting YS 5305 — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>Damen Yachting YS 5305</h2>
-          <div class="xfs-meta">Damen Yachting · 2028 · 53.25 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">Damen Yachting YS 5305</h2>
+            <p class="xfs-builder">Damen Yachting</p>
+            <ul class="xfs-stats"><li><b>53.25 m</b><span>全长</span></li><li><b>2028</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">€36,500,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/inace_isy-aventura-164_50.jpg" alt="ISY AVENTURA 164 — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/inace_isy-aventura-164_50.jpg" alt="ISY AVENTURA 164 — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>ISY AVENTURA 164</h2>
-          <div class="xfs-meta">Inace · 2027 · 50 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">ISY AVENTURA 164</h2>
+            <p class="xfs-builder">Inace</p>
+            <ul class="xfs-stats"><li><b>50 m</b><span>全长</span></li><li><b>2027</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">$28,500,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/sunreef-yachts_sunreef-50m-explorer_50.jpg" alt="SUNREEF 50M EXPLORER — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/sunreef-yachts_sunreef-50m-explorer_50.jpg" alt="SUNREEF 50M EXPLORER — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>SUNREEF 50M EXPLORER</h2>
-          <div class="xfs-meta">Sunreef Yachts · 2028 · 49.9 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">SUNREEF 50M EXPLORER</h2>
+            <p class="xfs-builder">Sunreef Yachts</p>
+            <ul class="xfs-stats"><li><b>49.9 m</b><span>全长</span></li><li><b>2028</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">询价 / Price on request</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/inace_isy-150-explora_46.jpg" alt="ISY 150 EXPLORA — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/inace_isy-150-explora_46.jpg" alt="ISY 150 EXPLORA — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>ISY 150 EXPLORA</h2>
-          <div class="xfs-meta">Inace · 2027 · 46 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">ISY 150 EXPLORA</h2>
+            <p class="xfs-builder">Inace</p>
+            <ul class="xfs-stats"><li><b>46 m</b><span>全长</span></li><li><b>2027</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">$23,500,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/damen-maaskant_scintilla-maris_46.jpg" alt="SCINTILLA MARIS — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/damen-maaskant_scintilla-maris_46.jpg" alt="SCINTILLA MARIS — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>SCINTILLA MARIS</h2>
-          <div class="xfs-meta">Damen Maaskant · 2023 · 45.6 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">SCINTILLA MARIS</h2>
+            <p class="xfs-builder">Damen Maaskant</p>
+            <ul class="xfs-stats"><li><b>45.6 m</b><span>全长</span></li><li><b>2023</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">€16,000,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/damen-yachting_bad-company-support_46.jpg" alt="Bad Company Support — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/damen-yachting_bad-company-support_46.jpg" alt="Bad Company Support — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>Bad Company Support</h2>
-          <div class="xfs-meta">Damen Yachting · 2019 · 45.6 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">Bad Company Support</h2>
+            <p class="xfs-builder">Damen Yachting</p>
+            <ul class="xfs-stats"><li><b>45.6 m</b><span>全长</span></li><li><b>2019</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">$14,999,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/bering-yachts_heeus_44.jpg" alt="HEEUS — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/bering-yachts_heeus_44.jpg" alt="HEEUS — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>HEEUS</h2>
-          <div class="xfs-meta">Bering Yachts · 2023 · 44.2 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">HEEUS</h2>
+            <p class="xfs-builder">Bering Yachts</p>
+            <ul class="xfs-stats"><li><b>44.2 m</b><span>全长</span></li><li><b>2023</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">$26,999,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/kingship-yacht_kingship-45m-grand-explorer_44.jpg" alt="KINGSHIP 45M GRAND EXPLORER — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/kingship-yacht_kingship-45m-grand-explorer_44.jpg" alt="KINGSHIP 45M GRAND EXPLORER — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>KINGSHIP 45M GRAND EXPLORER</h2>
-          <div class="xfs-meta">Kingship Yacht · 2027 · 44 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">KINGSHIP 45M GRAND EXPLORER</h2>
+            <p class="xfs-builder">Kingship Yacht</p>
+            <ul class="xfs-stats"><li><b>44 m</b><span>全长</span></li><li><b>2027</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">€19,500,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/eastern-shipbuilding-group_columbia_43.jpg" alt="COLUMBIA — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/eastern-shipbuilding-group_columbia_43.jpg" alt="COLUMBIA — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>COLUMBIA</h2>
-          <div class="xfs-meta">Eastern Shipbuilding Group · 2014 · 43 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">COLUMBIA</h2>
+            <p class="xfs-builder">Eastern Shipbuilding Group</p>
+            <ul class="xfs-stats"><li><b>43 m</b><span>全长</span></li><li><b>2014</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">$4,950,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/cantiere-delle-marche_acala_43.jpg" alt="ACALA — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/cantiere-delle-marche_acala_43.jpg" alt="ACALA — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>ACALA</h2>
-          <div class="xfs-meta">Cantiere delle Marche · 2022 · 42.9 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">ACALA</h2>
+            <p class="xfs-builder">Cantiere delle Marche</p>
+            <ul class="xfs-stats"><li><b>42.9 m</b><span>全长</span></li><li><b>2022</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">€29,995,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/cantiere-navale_navali-termoli_ice-explorer-40m_40.jpg" alt="ICE EXPLORER 40M — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/cantiere-navale_navali-termoli_ice-explorer-40m_40.jpg" alt="ICE EXPLORER 40M — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>ICE EXPLORER 40M</h2>
-          <div class="xfs-meta">Cantieri Navali Termoli · 2029 · 40 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">ICE EXPLORER 40M</h2>
+            <p class="xfs-builder">Cantieri Navali Termoli</p>
+            <ul class="xfs-stats"><li><b>40 m</b><span>全长</span></li><li><b>2029</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">€21,500,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/cantieri-navali-di-termoli_classica-40m-hull-02_40.jpg" alt="CLASSICA 40M - HULL 02 — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/cantieri-navali-di-termoli_classica-40m-hull-02_40.jpg" alt="CLASSICA 40M - HULL 02 — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>CLASSICA 40M - HULL 02</h2>
-          <div class="xfs-meta">Cantieri Navali Di Termoli · 2028 · 40 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">CLASSICA 40M - HULL 02</h2>
+            <p class="xfs-builder">Cantieri Navali Di Termoli</p>
+            <ul class="xfs-stats"><li><b>40 m</b><span>全长</span></li><li><b>2028</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">€22,500,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/cantiere-delle-marche_stellamar_35.jpg" alt="STELLAMAR — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/cantiere-delle-marche_stellamar_35.jpg" alt="STELLAMAR — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>STELLAMAR</h2>
-          <div class="xfs-meta">Cantiere delle Marche · 2023 · 35 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">STELLAMAR</h2>
+            <p class="xfs-builder">Cantiere delle Marche</p>
+            <ul class="xfs-stats"><li><b>35 m</b><span>全长</span></li><li><b>2023</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">€16,499,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/lynx-yachts_sanctuary_34.jpg" alt="SANCTUARY — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/lynx-yachts_sanctuary_34.jpg" alt="SANCTUARY — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>SANCTUARY</h2>
-          <div class="xfs-meta">Lynx Yachts · 2013 · 34 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">SANCTUARY</h2>
+            <p class="xfs-builder">Lynx Yachts</p>
+            <ul class="xfs-stats"><li><b>34 m</b><span>全长</span></li><li><b>2013</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">$6,900,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/holterman-shipyard_lady-fleur_33.jpg" alt="LADY FLEUR — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/holterman-shipyard_lady-fleur_33.jpg" alt="LADY FLEUR — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>LADY FLEUR</h2>
-          <div class="xfs-meta">Holterman Shipyard · 2022 · 33 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">LADY FLEUR</h2>
+            <p class="xfs-builder">Holterman Shipyard</p>
+            <ul class="xfs-stats"><li><b>33 m</b><span>全长</span></li><li><b>2022</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">€13,500,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/cantieri-navali-di-termoli_widespace-explorer_28.jpg" alt="WIDESPACE EXPLORER — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/cantieri-navali-di-termoli_widespace-explorer_28.jpg" alt="WIDESPACE EXPLORER — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>WIDESPACE EXPLORER</h2>
-          <div class="xfs-meta">Cantieri Navali Di Termoli · 2027 · 28 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">WIDESPACE EXPLORER</h2>
+            <p class="xfs-builder">Cantieri Navali Di Termoli</p>
+            <ul class="xfs-stats"><li><b>28 m</b><span>全长</span></li><li><b>2027</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">€8,900,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/marlow_virginia-sea_28.jpg" alt="VIRGINIA SEA — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/marlow_virginia-sea_28.jpg" alt="VIRGINIA SEA — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>VIRGINIA SEA</h2>
-          <div class="xfs-meta">Marlow · 2016 · 28 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">VIRGINIA SEA</h2>
+            <p class="xfs-builder">Marlow</p>
+            <ul class="xfs-stats"><li><b>28 m</b><span>全长</span></li><li><b>2016</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">$2,999,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/lynx-yachts_playa_27.jpg" alt="PLAYA — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/lynx-yachts_playa_27.jpg" alt="PLAYA — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>PLAYA</h2>
-          <div class="xfs-meta">Lynx Yachts · 2018 · 27.4 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">PLAYA</h2>
+            <p class="xfs-builder">Lynx Yachts</p>
+            <ul class="xfs-stats"><li><b>27.4 m</b><span>全长</span></li><li><b>2018</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">€4,950,000</div>
         </div>
       </article>
       <article class="xfs-card">
-        <img src="images/circa-marine_ugly-betty_26.jpg" alt="UGLY BETTY — explorer yacht for sale" loading="lazy" width="480" height="300">
+        <div class="xfs-figure">
+          <img src="images/circa-marine_ugly-betty_26.jpg" alt="UGLY BETTY — explorer yacht for sale" loading="lazy" width="480" height="300">
+        </div>
         <div class="xfs-body">
-          <h2>UGLY BETTY</h2>
-          <div class="xfs-meta">Circa Marine · 2017 · 26 m</div>
+          <div class="xfs-text">
+            <h2 class="xfs-name">UGLY BETTY</h2>
+            <p class="xfs-builder">Circa Marine</p>
+            <ul class="xfs-stats"><li><b>26 m</b><span>全长</span></li><li><b>2017</b><span>年份</span></li><li><b>在售</b><span>状态</span></li></ul>
+          </div>
           <div class="xfs-price">$4,950,000</div>
         </div>
       </article>
