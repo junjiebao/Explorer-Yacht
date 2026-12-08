@@ -1,0 +1,147 @@
+/* taste.css —— 探险游艇站统一视觉层（2026-12-09，TK-0317）
+ * 口径：结构与 Fraser 挂牌页一致（老板 2026-12-08 定「借结构不借底色」），
+ *       本站底色、金色与衬线字体一个字不动，只统一圆角、阴影、悬停与字距。
+ * 加载顺序：必须在 styles.css 与各页自己的 css 之后（各页 <head> 末尾引入）。
+ * 规则来源：taste/fraseryachts-yachts-for-sale/index.html 的六条 Rules。
+ */
+
+:root {
+  --taste-line: rgba(255, 255, 255, 0.14);
+  --taste-line-strong: rgba(255, 255, 255, 0.22);
+  --taste-panel: rgba(255, 255, 255, 0.05);
+  --taste-ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* 一、圆角：一律 2px（不用 6/8/10/12/15/16px 的软塑料感；胶囊只留给明确的胶囊件） */
+.info-card,
+.card,
+.panel,
+.cta-box,
+.contact-btn-enhanced,
+.submit-btn,
+.transparent-button,
+.survey-link-button,
+.survey-container,
+.buying-guide-cta,
+.calculator-container,
+.calculator-results,
+.preset-scenarios,
+.preset-btn,
+.input-group input,
+.input-group select,
+.checkbox-group-inline label,
+.calculate-button,
+.export-btn,
+.result-item,
+.cost-percentage,
+.disclaimer-enhanced,
+.damen-video-container,
+.sidebar-contact,
+.portfolio-item,
+.portfolio-btn,
+.category-item,
+.buying-guide-cta .btn,
+.btn {
+  border-radius: 2px !important;
+}
+
+/* 二、阴影：卡片类一律去掉（Fraser 全页只有 1 处 2px 软影），改由 1px 发丝线承担边界 */
+.info-card,
+.card,
+.panel,
+.cta-box,
+.calculator-container,
+.calculator-results,
+.result-item,
+.cost-percentage,
+.disclaimer-enhanced,
+.damen-video-container,
+.sidebar-contact,
+.portfolio-item,
+.category-item,
+.buying-guide-cta {
+  box-shadow: none !important;
+}
+
+/* 三、卡片描边：发丝线代替阴影 */
+.info-card,
+.card,
+.panel,
+.cta-box,
+.portfolio-item,
+.category-item {
+  border: 1px solid var(--taste-line) !important;
+}
+
+/* 四、悬停：不位移、不加影，只换边框与颜色（0.2s，与挂牌页价格/按钮同一节奏） */
+.info-card,
+.card,
+.panel,
+.cta-box,
+.portfolio-item,
+.category-item,
+.damen-video-container {
+  transition: border-color .2s var(--taste-ease), background-color .2s var(--taste-ease) !important;
+}
+.info-card:hover,
+.card:hover,
+.panel:hover,
+.cta-box:hover,
+.portfolio-item:hover,
+.category-item:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: var(--taste-line-strong) !important;
+}
+
+/* 五、按钮：填色按钮保留金色，但去掉渐变与悬浮位移；描边按钮改为 1px 发丝线 */
+.contact-btn-enhanced:hover,
+.submit-btn:hover,
+.calculate-button:hover,
+.export-btn:hover,
+.preset-btn:hover,
+.portfolio-btn:hover,
+.buying-guide-cta .btn:hover,
+.btn:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+.transparent-button,
+.buying-guide-cta .btn {
+  border: 1px solid var(--taste-line-strong) !important;
+}
+
+/* 六、字距：标题与标签统一加一点点，往图录的秩序靠（字号与字体不动） */
+.section-title,
+.section-header h2,
+.about-card h3,
+.info-card h3,
+.card h3,
+.portfolio-item h3 {
+  letter-spacing: .02em;
+}
+.eyebrow,
+.kicker,
+.section-label,
+.hero-subtitle + .kicker {
+  letter-spacing: .12em;
+}
+
+
+/* 八、图片与视频块级化：消除行内基线造成的 4-7px 溢出（实测 hero 与 series-hero 各有 7px） */
+.hero-section img,
+.hero-section video,
+.series-hero img,
+.series-hero video,
+.hero-media img,
+.hero-media video {
+  display: block !important;
+}
+
+/* 七、性能与无障碍：尊重减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .info-card, .card, .panel, .cta-box, .portfolio-item, .category-item,
+  .damen-video-container, .btn, .transparent-button {
+    transition: none !important;
+  }
+}
