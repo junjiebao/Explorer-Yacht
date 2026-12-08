@@ -180,3 +180,10 @@
 .chapter li,
 .chapter a,
 .chapter h2 { overflow-wrap: anywhere !important; }
+
+/* 十四、电子书作者头像的外圈装饰（inset:-4px）撑出 4px，收到边框上 */
+.author-avatar::after,
+.ebook-page .author-avatar::after { inset: 0 !important; }
+/* 十五、阅读页章节块的 4px 横向溢出：统一 border-box */
+.chapter,
+.chapter * { box-sizing: border-box !important; }
